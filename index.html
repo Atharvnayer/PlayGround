@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070f" />
+  <meta name="description" content="STRAY: Neon Exodus — a fan-made browser tribute. Play as a lone orange cat in a rain-soaked cyberpunk city and find the way to the surface." />
+  <title>STRAY — Neon Exodus</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b16'/%3E%3Cg fill='%23ff9a3c'%3E%3Cellipse cx='32' cy='41' rx='13' ry='11'/%3E%3Ccircle cx='17' cy='29' r='5'/%3E%3Ccircle cx='26' cy='21' r='5.5'/%3E%3Ccircle cx='38' cy='21' r='5.5'/%3E%3Ccircle cx='47' cy='29' r='5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas" aria-label="STRAY: Neon Exodus game view"></canvas>
+    <div class="screen-fx" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- ═══════════════ TITLE SCREEN ═══════════════ -->
+    <section id="title-screen" class="screen title-screen">
+      <header class="title-top">
+        <div class="brand-mini">
+          <svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="43" rx="15" ry="12"/><circle cx="15" cy="30" r="6"/><circle cx="25" cy="20" r="6.5"/><circle cx="39" cy="20" r="6.5"/><circle cx="49" cy="30" r="6"/></svg>
+          <span class="brand-word">STRAY</span>
+          <span class="brand-slash">//</span>
+          <span class="brand-place">MIDTOWN NIGHT MARKET</span>
+        </div>
+        <button id="title-sound" class="chip-btn icon-only" aria-label="Toggle sound" title="Toggle sound">
+          <svg class="ico-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="ico-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16.5 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <main class="title-main">
+        <div class="eyebrow"><span class="pulse-dot"></span> SECTOR 09 <i>·</i> 02:47 AM <i>·</i> RAIN</div>
+        <h1 class="title-logo" data-text="STRAY">STRAY<span class="title-dot">.</span></h1>
+        <div class="title-sub"><span>NEON</span> EXODUS</div>
+        <p class="title-copy">The city below forgot the sky.<br />One small orange cat just remembered the way up.</p>
+
+        <div class="title-actions">
+          <button id="start-btn" class="btn btn-primary btn-start" aria-label="Start">
+            <span class="btn-shine"></span>
+            <span class="btn-label">Start</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="how-btn" class="btn btn-ghost" aria-expanded="false" aria-controls="how-panel">How to play</button>
+        </div>
+
+        <div id="how-panel" class="how-panel" hidden>
+          <div class="how-item"><span class="how-num">01</span><div><b>Find LUMEN</b><p>Follow the amber marker down the alley to the old access terminal.</p></div></div>
+          <div class="how-item"><span class="how-num">02</span><div><b>Recover 3 signal cores</b><p>They sit on high places. Jump on crates, awnings and ledges to reach them.</p></div></div>
+          <div class="how-item"><span class="how-num">03</span><div><b>Wake the surface lift</b><p>Bring every core to the terminal at the north station and step into the light.</p></div></div>
+          <div class="how-foot">Meow at robots, collect lost memories, and take your time. Midtown isn't going anywhere.</div>
+        </div>
+
+        <div class="title-meta">
+          <span><kbd>WASD</kbd> move</span><span><kbd>Mouse</kbd> look</span><span><kbd>Space</kbd> jump</span><span><kbd>E</kbd> interact</span><span><kbd>Q</kbd> meow</span>
+        </div>
+      </main>
+
+      <aside class="title-side">
+        <div class="field-card">
+          <div class="field-head"><span>FIELD NOTES</span><span class="field-code">EX-09 / CAT</span></div>
+          <div class="field-art" aria-hidden="true">
+            <svg viewBox="0 0 300 150">
+              <defs>
+                <linearGradient id="fg1" x1="0" x2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient>
+                <linearGradient id="fg2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#62f3ff"/><stop offset="1" stop-color="#2674ff"/></linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#fg2)" stroke-width="1" opacity=".45">
+                <circle cx="232" cy="50" r="34"/><circle cx="232" cy="50" r="48" stroke-dasharray="3 7"/><path d="M0 112h300M0 126h300"/>
+              </g>
+              <g transform="translate(216 20)" fill="url(#fg1)">
+                <path d="M4 28 0 6l20 11a38 38 0 0 1 28 0L68 6l-4 22 5 14c0 20-15 36-35 36S-.1 62 0 42Z"/>
+                <path d="M17 39c3-2 7-2 10 0M41 39c3-2 7-2 10 0" stroke="#0a0c17" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <path d="m30 49 4 4 4-4m-4 4v4" stroke="#0a0c17" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".7"/>
+              </g>
+              <text x="0" y="52" fill="#fff" font-family="Orbitron, sans-serif" font-weight="700" font-size="27" letter-spacing="2">NO WAY</text>
+              <text x="0" y="82" fill="#ff9a3c" font-family="Orbitron, sans-serif" font-weight="900" font-size="35" letter-spacing="1">OUT?</text>
+            </svg>
+          </div>
+          <div class="field-grid">
+            <div><small>SUBJECT</small><b>Orange tabby, ~2 yrs</b></div>
+            <div><small>DISTRICT</small><b>Midtown, Sector 09</b></div>
+            <div><small>ALTITUDE</small><b>−412 m below sky</b></div>
+            <div><small>EXIT</small><b class="accent">Surface Lift 09</b></div>
+          </div>
+          <div class="field-quote">“The machines kept the city running. Nobody told them to keep the door shut.”</div>
+        </div>
+      </aside>
+
+      <footer class="title-foot">
+        <span>AN ORIGINAL FAN-MADE BROWSER TRIBUTE</span>
+        <span class="foot-right"><i></i> HEADPHONES RECOMMENDED</span>
+      </footer>
+    </section>
+
+    <!-- ═══════════════ HUD ═══════════════ -->
+    <div id="hud" class="hud is-hidden" aria-hidden="true">
+      <div class="hud-topleft">
+        <div class="hud-brand">
+          <svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="43" rx="15" ry="12"/><circle cx="15" cy="30" r="6"/><circle cx="25" cy="20" r="6.5"/><circle cx="39" cy="20" r="6.5"/><circle cx="49" cy="30" r="6"/></svg>
+          <span>STRAY</span><small>SECTOR 09</small>
+        </div>
+        <div class="objective-card">
+          <div class="objective-kicker"><span id="obj-step">01 / 03</span><span>CURRENT OBJECTIVE</span></div>
+          <div class="objective-title" id="obj-title">A light in the rain</div>
+          <div class="objective-desc" id="obj-desc">Follow the signal to the old access terminal.</div>
+          <div class="objective-progress" id="obj-progress"></div>
+        </div>
+      </div>
+
+      <div class="hud-topright">
+        <div class="stat-chip chip-cores">
+          <span class="stat-label">CORES</span>
+          <div class="core-pips" id="core-pips"><i></i><i></i><i></i></div>
+          <b id="core-count">0/3</b>
+        </div>
+        <div class="stat-chip chip-memories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.2 6.6L22 9.6l-5 4.9 1.2 7L12 18.2 5.8 21.5 7 14.5 2 9.6l6.8-1z"/></svg>
+          <span class="stat-label">MEMORIES</span><b id="memory-count">0/5</b>
+        </div>
+        <div class="stat-chip chip-time">
+          <span class="stat-label">TIME</span><b id="timer">00:00</b>
+        </div>
+        <button id="mute-btn" class="icon-btn" aria-label="Toggle sound" title="Mute (M)">
+          <svg class="ico-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="ico-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16.5 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button id="pause-btn" class="icon-btn" aria-label="Pause" title="Pause (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        </button>
+      </div>
+
+      <div id="markers" class="markers" aria-hidden="true"></div>
+
+      <div id="zone-banner" class="zone-banner" aria-hidden="true">
+        <span class="zone-rule"></span>
+        <div><small id="zone-sub">MIDTOWN · SECTOR 09</small><strong id="zone-name">NIGHT MARKET</strong></div>
+        <span class="zone-rule"></span>
+      </div>
+
+      <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+      <div id="dialogue" class="dialogue is-hidden" role="status">
+        <div class="dialogue-avatar" id="dialogue-avatar">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,5 55,18 55,46 32,59 9,46 9,18" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="32" r="10" fill="currentColor"/><circle cx="32" cy="32" r="4" fill="#050912"/></svg>
+        </div>
+        <div class="dialogue-body">
+          <div class="dialogue-head"><span id="dialogue-name">LUMEN</span><span id="dialogue-role">COMPANION UNIT</span></div>
+          <p id="dialogue-text"></p>
+          <div class="dialogue-next"><span id="dialogue-hint">E — continue</span><i></i></div>
+        </div>
+      </div>
+
+      <div id="prompt" class="prompt is-hidden" aria-live="polite"><kbd>E</kbd><span id="prompt-text">Interact</span></div>
+
+      <div id="controls-hint" class="controls-hint">
+        <span><kbd>WASD</kbd> Move</span><span><kbd>Shift</kbd> Sprint</span><span><kbd>Space</kbd> Jump</span><span><kbd>Q</kbd> Meow</span><span><kbd>E</kbd> Interact</span><span><kbd>M</kbd> Sound</span>
+      </div>
+
+      <div class="minimap-wrap">
+        <canvas id="minimap" width="336" height="336" aria-label="Mini map"></canvas>
+        <div class="minimap-label"><span>N</span><small>MIDTOWN</small></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ TOUCH CONTROLS ═══════════════ -->
+    <div id="touch-controls" class="touch-ui is-hidden" aria-hidden="true">
+      <div id="joy-zone" class="joy-zone">
+        <div class="joy-base"><div id="joy-knob" class="joy-knob"></div></div>
+        <span>MOVE</span>
+      </div>
+      <div class="touch-buttons">
+        <button id="touch-meow" class="touch-btn small" type="button" aria-label="Meow">MEOW</button>
+        <button id="touch-use" class="touch-btn small" type="button" aria-label="Interact">USE</button>
+        <button id="touch-jump" class="touch-btn jump" type="button" aria-label="Jump">JUMP</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ PAUSE SCREEN ═══════════════ -->
+    <section id="pause-screen" class="screen overlay pause-screen is-hidden" aria-hidden="true">
+      <div class="overlay-card">
+        <div class="eyebrow"><span class="pulse-dot"></span> SESSION SUSPENDED</div>
+        <h2 class="overlay-title">PAUSED</h2>
+        <p class="overlay-copy" id="pause-sub">Midtown waits. The rain isn't going anywhere.</p>
+        <div class="pause-stats">
+          <div><small>OBJECTIVE</small><b id="pause-objective">Find LUMEN</b></div>
+          <div><small>CORES</small><b id="pause-cores">0 / 3</b></div>
+          <div><small>MEMORIES</small><b id="pause-memories-count">0 / 5</b></div>
+          <div><small>TIME</small><b id="pause-time">00:00</b></div>
+        </div>
+        <div class="memory-log">
+          <div class="memory-log-head"><span>MEMORY FRAGMENTS</span><small>Optional discoveries</small></div>
+          <div id="pause-memories" class="pause-memories"></div>
+        </div>
+        <div class="overlay-actions">
+          <button id="resume-btn" class="btn btn-primary" type="button"><span class="btn-label">Resume</span></button>
+          <button id="restart-btn" class="btn btn-ghost" type="button">Restart run</button>
+          <button id="quit-btn" class="btn btn-ghost" type="button">Title screen</button>
+        </div>
+        <div class="overlay-controls">
+          <span><kbd>WASD</kbd> move</span><span><kbd>Space</kbd> jump</span><span><kbd>Shift</kbd> sprint</span><span><kbd>E</kbd> interact</span><span><kbd>Q</kbd> meow</span><span><kbd>Esc</kbd> resume</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ENDING SCREEN ═══════════════ -->
+    <section id="ending-screen" class="screen overlay ending-screen is-hidden" aria-hidden="true">
+      <div class="ending-rays" aria-hidden="true"></div>
+      <div class="ending-inner">
+        <div class="eyebrow light"><span class="pulse-dot"></span> ASCENT COMPLETE · SURFACE LEVEL</div>
+        <h2 class="ending-title">THE WAY OUT</h2>
+        <p class="ending-copy" id="ending-copy">Warm air. Real wind. A sky that goes on forever.<br />Behind you, Midtown keeps humming — but tonight, one small cat got out.</p>
+        <div class="ending-stats">
+          <div><small>TOTAL TIME</small><b id="end-time">00:00</b></div>
+          <div><small>SIGNAL CORES</small><b id="end-cores">3 / 3</b></div>
+          <div><small>MEMORIES FOUND</small><b id="end-memories">0 / 5</b></div>
+          <div><small>MEOWS SHARED</small><b id="end-meows">0</b></div>
+        </div>
+        <div class="ending-memory-list" id="ending-memory-list"></div>
+        <div class="overlay-actions center">
+          <button id="ending-stay" class="btn btn-ghost-light" type="button">Stay in Midtown</button>
+          <button id="ending-again" class="btn btn-sun" type="button"><span class="btn-label">Play again</span></button>
+        </div>
+        <div class="ending-credit">STRAY: NEON EXODUS — an original fan-made browser tribute. No assets from the original game are used.</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ LOADING & FADES ═══════════════ -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-inner">
+        <div class="loading-paw">
+          <svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="43" rx="15" ry="12"/><circle cx="15" cy="30" r="6"/><circle cx="25" cy="20" r="6.5"/><circle cx="39" cy="20" r="6.5"/><circle cx="49" cy="30" r="6"/></svg>
+          <span class="loading-ring"></span>
+        </div>
+        <div class="loading-word">STRAY</div>
+        <div class="loading-sub" id="loading-sub">WAKING THE CITY…</div>
+      </div>
+    </div>
+    <div id="scene-fade" class="scene-fade" aria-hidden="true"></div>
+  </div>
+
+  <noscript><div class="noscript">This game needs JavaScript and WebGL to run.</div></noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
